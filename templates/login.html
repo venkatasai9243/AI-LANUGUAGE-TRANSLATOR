@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Language Translator AI</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="page-fade-in">
+    <!-- Floating Blob -->
+    <div class="auth-blob"></div>
+
+    <div class="auth-container">
+        <!-- Left Side: Illustration & Features -->
+        <div class="auth-left">
+            <div class="auth-illustration-container">
+                <h1 class="auth-title">Translate<br>Beyond Language.</h1>
+                <p class="auth-subtitle">Translate text naturally across multiple languages with AI-powered precision.</p>
+                
+                <div class="auth-features">
+                    <div class="auth-feature-item">
+                        <i data-lucide="sparkles"></i> AI Translation
+                    </div>
+                    <div class="auth-feature-item">
+                        <i data-lucide="mic"></i> Speech to Text
+                    </div>
+                    <div class="auth-feature-item">
+                        <i data-lucide="volume-2"></i> Text to Speech
+                    </div>
+                    <div class="auth-feature-item">
+                        <i data-lucide="history"></i> Translation History
+                    </div>
+                    <div class="auth-feature-item">
+                        <i data-lucide="download"></i> Download Results
+                    </div>
+                    <div class="auth-feature-item">
+                        <i data-lucide="star"></i> Favorite Translations
+                    </div>
+                </div>
+                
+                <div class="auth-stats">
+                    <div class="auth-stat-item">
+                        <span class="auth-stat-value">50+</span>
+                        <span class="auth-stat-label">Languages</span>
+                    </div>
+                    <div class="auth-stat-item">
+                        <span class="auth-stat-value">10k+</span>
+                        <span class="auth-stat-label">Translations</span>
+                    </div>
+                    <div class="auth-stat-item">
+                        <span class="auth-stat-value" style="color: var(--color-success); font-size: 1.5rem; margin-top: auto; margin-bottom: 5px;">
+                            <i data-lucide="zap"></i>
+                        </span>
+                        <span class="auth-stat-label">AI Powered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Login Form -->
+        <div class="auth-right">
+            <div class="auth-card card">
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <div class="auth-logo-text">Language Translator AI</div>
+                </div>
+                
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Enter your details to sign in to your account</p>
+                </div>
+                
+                <form id="login-form" class="auth-form" action="{{ url_for('login') }}" method="POST">
+                    <div class="input-group">
+                        <label class="input-label" for="email">Email address</label>
+                        <input type="email" id="email" name="email" class="input-field" placeholder="name@example.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="password">Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" name="password" class="input-field" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-options">
+                        <div class="auth-checkbox-group">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="{{ url_for('forgot_password') }}" class="auth-link">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-full">Sign In</button>
+                </form>
+                
+                <div class="auth-divider">or</div>
+                
+                <a href="{{ url_for('dashboard') }}" id="btn-guest" class="btn btn-secondary w-full" style="margin-bottom: var(--spacing-4);">
+                    Continue as Guest
+                </a>
+                
+                <div class="auth-footer">
+                    Don't have an account? <a href="{{ url_for('register') }}" class="auth-link">Create Account</a>
+                </div>
+                
+                <div class="auth-footer" style="margin-top: var(--spacing-12); opacity: 0.7;">
+                    By signing in, you agree to our <a href="#" class="auth-link">Terms</a> and <a href="#" class="auth-link">Privacy Policy</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,236 @@
+/* Custom Dropdown CSS */
+
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 100%;
+}
+
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-main);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.custom-select-trigger:hover {
+    border-color: rgba(255, 138, 61, 0.4);
+    background-color: var(--color-hover);
+}
+
+.custom-select-wrapper.open .custom-select-trigger {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.15);
+}
+
+.custom-select-trigger .arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--color-text-secondary);
+}
+
+.custom-select-wrapper.open .arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.custom-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-xl);
+    z-index: 100;
+    
+    /* Animation base */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transform-origin: top center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-select-wrapper.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Search Box */
+.custom-search-container {
+    padding: var(--spacing-3);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+}
+
+.custom-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-card);
+    color: var(--color-text-main);
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color var(--transition-fast);
+}
+
+.custom-search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+/* Options List */
+.custom-options-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: var(--spacing-2);
+}
+
+/* Custom Scrollbar for Dropdown */
+.custom-options-list::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-options-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-options-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 10px;
+}
+.custom-options-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+}
+
+/* Option Item */
+.custom-option {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-option:last-child {
+    margin-bottom: 0;
+}
+
+.custom-option .option-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.custom-option:hover, .custom-option.highlighted {
+    background-color: var(--color-hover);
+}
+
+/* Selected State */
+.custom-option.selected {
+    color: var(--color-primary);
+    background-color: rgba(255, 138, 61, 0.08);
+    font-weight: 500;
+}
+
+/* Left Orange Indicator */
+.custom-option::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 3px;
+    height: 60%;
+    background-color: var(--color-primary);
+    border-radius: 0 4px 4px 0;
+    transition: transform 0.2s ease;
+}
+
+.custom-option.selected::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Check Icon */
+.custom-option .check-icon {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.2s ease;
+    color: var(--color-primary);
+}
+
+.custom-option.selected .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Mobile Bottom Sheet Layout */
+@media (max-width: 992px) {
+    .custom-options {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        border-radius: 24px 24px 0 0;
+        transform: translateY(100%);
+        border: none;
+        border-top: 1px solid var(--color-border);
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+        z-index: 1000;
+        /* Re-adjust animations for bottom sheet */
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .custom-select-wrapper.open .custom-options {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .custom-options-list {
+        max-height: 50vh;
+        padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+    
+    /* Mobile Overlay */
+    .dropdown-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+    }
+    
+    .custom-select-wrapper.open .dropdown-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+}

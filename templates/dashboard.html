@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Language Translator AI</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown.css') }}">
+</head>
+<body class="page-fade-in">
+    <div class="app-container">
+        
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-logo">
+                    <i data-lucide="languages"></i>
+                    Language AI
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="{{ url_for('history') }}" class="nav-item">
+                    <i data-lucide="history"></i> History
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="star"></i> Favorites
+                </a>
+                
+                <a href="{{ url_for('settings') }}" class="nav-item">
+                    <i data-lucide="settings"></i> Settings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i> Help
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="{{ url_for('profile') }}" class="user-profile-small">
+                    <div class="user-avatar">G</div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--color-text-secondary);"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="page-title">Translate</div>
+                <div class="navbar-actions">
+                    <button class="btn-icon" aria-label="Toggle theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <a href="{{ url_for('profile') }}" class="user-avatar" style="width: 36px; height: 36px; font-size: 1rem; cursor: pointer;">G</a>
+                </div>
+            </header>
+            
+            <!-- Scrollable Page Area -->
+            <div class="page-content">
+                <div class="bg-blob bg-blob-1"></div>
+                <div class="bg-blob bg-blob-2"></div>
+                
+                <!-- Hero Section -->
+                <div class="hero-section page-slide-up">
+                    <h1 class="hero-title">AI Language <span>Translator</span></h1>
+                    <p class="hero-subtitle">Translate text naturally across multiple languages with AI-powered assistance.</p>
+                </div>
+                
+                <!-- Translation Interface -->
+                <div class="translation-container page-slide-up" style="animation-delay: 0.1s;">
+                    <div class="translation-card">
+                        
+                        <!-- Left Panel (Input) -->
+                        <div class="panel panel-left">
+                            <div class="lang-header">
+                                <select class="lang-select" id="source-lang" data-searchable="true">
+                                    <option value="auto" data-icon="⚡" selected>Auto Detect</option>
+                                    <option value="en" data-icon="🌍">English</option>
+                                    <option value="es" data-icon="🇪🇸">Spanish</option>
+                                    <option value="fr" data-icon="🇫🇷">French</option>
+                                    <option value="de" data-icon="🇩🇪">German</option>
+                                    <option value="hi" data-icon="🇮🇳">Hindi</option>
+                                    <option value="ja" data-icon="🇯🇵">Japanese</option>
+                                    <option value="te" data-icon="🇮🇳">Telugu</option>
+                                    <option value="ta" data-icon="🇮🇳">Tamil</option>
+                                </select>
+                            </div>
+                            
+                            <div class="text-area-container">
+                                <textarea id="source-text" class="trans-textarea" placeholder="Type or paste your text here..."></textarea>
+                            </div>
+                            
+                            <div class="panel-tools">
+                                <div class="tools-group">
+                                    <button class="btn-icon" id="mic-btn" title="Speak to Text" aria-label="Microphone">
+                                        <i data-lucide="mic"></i>
+                                    </button>
+                                </div>
+                                <div class="tools-group" style="align-items: center; gap: var(--spacing-4);">
+                                    <span class="char-count" id="char-count">0 / 5000</span>
+                                    <button class="btn-ghost" id="paste-btn" style="font-size: 0.875rem;">Paste</button>
+                                    <button class="btn-ghost" id="clear-btn" style="font-size: 0.875rem;">Clear</button>
+                                    <button class="btn btn-primary" id="translate-btn" style="padding: 8px 16px;">
+                                        Translate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Center (Swap Button) -->
+                        <div class="swap-container">
+                            <button class="swap-btn" id="swap-lang" aria-label="Swap Languages">
+                                <i data-lucide="arrow-right-left"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Right Panel (Output) -->
+                        <div class="panel panel-right">
+                            <div class="lang-header">
+                                <select class="lang-select" id="target-lang" data-searchable="true">
+                                    <option value="en" data-icon="🌍">English</option>
+                                    <option value="es" data-icon="🇪🇸" selected>Spanish</option>
+                                    <option value="fr" data-icon="🇫🇷">French</option>
+                                    <option value="de" data-icon="🇩🇪">German</option>
+                                    <option value="hi" data-icon="🇮🇳">Hindi</option>
+                                    <option value="ja" data-icon="🇯🇵">Japanese</option>
+                                    <option value="te" data-icon="🇮🇳">Telugu</option>
+                                    <option value="ta" data-icon="🇮🇳">Tamil</option>
+                                </select>
+                            </div>
+                            
+                            <div class="text-area-container">
+                                <div id="output-empty" class="output-empty">
+                                    <i data-lucide="sparkles"></i>
+                                    <p style="font-weight: 500; margin-bottom: 4px; color: var(--color-text-main);">Start Translating</p>
+                                    <p style="font-size: 0.875rem;">Your AI translation will appear here.</p>
+                                </div>
+                                <textarea id="target-text" class="trans-textarea" readonly style="display: none;"></textarea>
+                            </div>
+                            
+                            <div class="panel-tools">
+                                <div class="tools-group">
+                                    <button class="btn-icon" title="Listen" aria-label="Listen">
+                                        <i data-lucide="volume-2"></i>
+                                    </button>
+                                </div>
+                                <div class="tools-group">
+                                    <button class="btn-icon" id="copy-btn" title="Copy" aria-label="Copy">
+                                        <i data-lucide="copy"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Download" aria-label="Download">
+                                        <i data-lucide="download"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Favorite" aria-label="Favorite">
+                                        <i data-lucide="star"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Share" aria-label="Share">
+                                        <i data-lucide="share-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Translation Information Card -->
+                    <div id="translation-info-card" class="info-card page-slide-up" style="display: none; margin-top: var(--spacing-6); padding: var(--spacing-6); background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
+                        <h4 style="font-weight: 500; margin-bottom: var(--spacing-4); color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="info" style="width: 16px; height: 16px;"></i> Translation Details
+                        </h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-4);">
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Detected Language</div>
+                                <div id="info-detected" style="font-weight: 500;">-</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Target Language</div>
+                                <div id="info-target" style="font-weight: 500;">-</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Characters</div>
+                                <div id="info-chars" style="font-weight: 500;">0</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Words</div>
+                                <div id="info-words" style="font-weight: 500;">0</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Translation Time</div>
+                                <div id="info-time" style="font-weight: 500;">-</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Engine</div>
+                                <div style="font-weight: 500;">Google Translator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Feature Cards -->
+                <div class="features-grid page-slide-up" style="animation-delay: 0.2s;">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="mic"></i></div>
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Speech to Text</h3>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Speak naturally to translate.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="volume-2"></i></div>
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Text to Speech</h3>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Listen to native pronunciations.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="history"></i></div>
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">History</h3>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Access past translations easily.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="zap"></i></div>
+                        <div>
+                            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Fast AI</h3>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Real-time intelligent results.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="{{ url_for('dashboard') }}" class="mobile-nav-item active">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+            <a href="{{ url_for('history') }}" class="mobile-nav-item">
+                <i data-lucide="history"></i>
+                History
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i data-lucide="star"></i>
+                Favorites
+            </a>
+            <a href="{{ url_for('settings') }}" class="mobile-nav-item">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+        </nav>
+        
+        <!-- Mobile Translate FAB -->
+        <button class="mobile-translate-fab" onclick="document.getElementById('translate-btn').click()">
+            <i data-lucide="languages" style="width: 24px; height: 24px;"></i>
+        </button>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/translator.js') }}"></script>
+</body>
+</html>

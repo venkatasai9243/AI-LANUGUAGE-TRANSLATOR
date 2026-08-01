@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Language Translator AI</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="page-fade-in">
+    <div class="app-container">
+        
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-logo">
+                    <i data-lucide="languages"></i>
+                    Language AI
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="{{ url_for('history') }}" class="nav-item">
+                    <i data-lucide="history"></i> History
+                </a>
+                <a href="{{ url_for('favorites') }}" class="nav-item">
+                    <i data-lucide="star"></i> Favorites
+                </a>
+                <a href="{{ url_for('settings') }}" class="nav-item">
+                    <i data-lucide="settings"></i> Settings
+                </a>
+                <a href="{{ url_for('help_page') }}" class="nav-item active">
+                    <i data-lucide="help-circle"></i> Help
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="{{ url_for('profile') }}" class="user-profile-small">
+                    <div class="user-avatar">G</div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--color-text-secondary);"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="page-title">Help & Support</div>
+                <div class="navbar-actions">
+                    <button class="btn-icon" aria-label="Toggle theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <a href="{{ url_for('profile') }}" class="user-avatar" style="width: 36px; height: 36px; font-size: 1rem; cursor: pointer;">G</a>
+                </div>
+            </header>
+            
+            <div class="page-content">
+                <div class="bg-blob bg-blob-2" style="right: auto; left: -100px;"></div>
+                
+                <div class="settings-container page-slide-up">
+                    <a href="{{ url_for('dashboard') }}" style="display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-secondary); text-decoration: none; margin-bottom: var(--spacing-6); font-weight: 500;">
+                        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Dashboard
+                    </a>
+                    
+                    <div class="settings-section">
+                        <h2 class="h3" style="margin-bottom: var(--spacing-4);">About Language Translator AI</h2>
+                        <p style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: var(--spacing-4);">Language Translator AI is an intelligent, high-performance application designed to break language barriers globally. Utilizing advanced AI engines, it ensures context-aware, hyper-accurate translations for professionals.</p>
+                        <p style="color: var(--color-text-secondary); line-height: 1.6;">Version: <strong style="color: var(--color-text-main);">1.0.0 (Production)</strong></p>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="h3" style="margin-bottom: var(--spacing-4);">Features</h2>
+                        <ul style="color: var(--color-text-secondary); line-height: 1.8; list-style-position: inside;">
+                            <li>Real-time multi-language AI translation</li>
+                            <li>Web Speech API for accurate Speech-to-Text dictation</li>
+                            <li>Natural sounding Text-to-Speech playback</li>
+                            <li>Local encrypted history and favorites storage</li>
+                            <li>Instant file downloads and clipboard integration</li>
+                        </ul>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="h3" style="margin-bottom: var(--spacing-4);">Keyboard Shortcuts</h2>
+                        <ul style="color: var(--color-text-secondary); line-height: 1.8; list-style: none;">
+                            <li><kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Ctrl</kbd> + <kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Enter</kbd> : Translate Text</li>
+                            <li><kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Ctrl</kbd> + <kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Shift</kbd> + <kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">C</kbd> : Copy Output</li>
+                            <li><kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Ctrl</kbd> + <kbd style="background: var(--color-hover); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 0.75rem;">Delete</kbd> : Clear Input</li>
+                        </ul>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="h3" style="margin-bottom: var(--spacing-4);">Frequently Asked Questions</h2>
+                        
+                        <div style="margin-bottom: var(--spacing-4);">
+                            <h4 style="font-weight: 500; margin-bottom: 4px;">Is my data secure?</h4>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Yes. All translations, history, and favorites are stored entirely in your browser's local storage. We do not persist your translations on any remote database.</p>
+                        </div>
+                        
+                        <div style="margin-bottom: var(--spacing-4);">
+                            <h4 style="font-weight: 500; margin-bottom: 4px;">Why does the voice sound different sometimes?</h4>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary);">The Text-to-Speech functionality utilizes your operating system's built-in voices, which may vary depending on whether you are using Windows, macOS, or mobile platforms.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="h3" style="margin-bottom: var(--spacing-4);">Contact Support</h2>
+                        <p style="font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: var(--spacing-4);">Encountering bugs or have feature requests? Reach out to our engineering team.</p>
+                        <button class="btn btn-primary" onclick="window.showToast('Support portal is currently offline.', 'info')">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="{{ url_for('dashboard') }}" class="mobile-nav-item">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="{{ url_for('history') }}" class="mobile-nav-item">
+                <i data-lucide="history"></i> History
+            </a>
+            <a href="{{ url_for('favorites') }}" class="mobile-nav-item">
+                <i data-lucide="star"></i> Favorites
+            </a>
+            <a href="{{ url_for('help_page') }}" class="mobile-nav-item active">
+                <i data-lucide="help-circle"></i> Help
+            </a>
+        </nav>
+
+    </div>
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

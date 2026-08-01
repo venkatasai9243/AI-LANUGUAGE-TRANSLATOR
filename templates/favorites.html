@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - Language Translator AI</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="page-fade-in">
+    <div class="app-container">
+        
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-logo">
+                    <i data-lucide="languages"></i>
+                    Language AI
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="{{ url_for('history') }}" class="nav-item">
+                    <i data-lucide="history"></i> History
+                </a>
+                <a href="{{ url_for('favorites') }}" class="nav-item active">
+                    <i data-lucide="star"></i> Favorites
+                </a>
+                
+                <a href="{{ url_for('settings') }}" class="nav-item">
+                    <i data-lucide="settings"></i> Settings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i> Help
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="{{ url_for('profile') }}" class="user-profile-small">
+                    <div class="user-avatar">G</div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--color-text-secondary);"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="page-title">Favorites</div>
+                <div class="navbar-actions">
+                    <button class="btn-icon" aria-label="Toggle theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <a href="{{ url_for('profile') }}" class="user-avatar" style="width: 36px; height: 36px; font-size: 1rem; cursor: pointer;">G</a>
+                </div>
+            </header>
+            
+            <div class="page-content">
+                <div class="bg-blob bg-blob-2" style="left: auto; right: -100px;"></div>
+                
+                <div class="history-list page-slide-up">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-6);">
+                        <h2 class="h3">Saved Translations</h2>
+                    </div>
+
+                    <div id="favorites-items">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="{{ url_for('dashboard') }}" class="mobile-nav-item">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="{{ url_for('history') }}" class="mobile-nav-item">
+                <i data-lucide="history"></i> History
+            </a>
+            <a href="{{ url_for('favorites') }}" class="mobile-nav-item active">
+                <i data-lucide="star"></i> Favorites
+            </a>
+            <a href="{{ url_for('settings') }}" class="mobile-nav-item">
+                <i data-lucide="settings"></i> Settings
+            </a>
+        </nav>
+
+    </div>
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const favoritesItemsContainer = document.getElementById('favorites-items');
+            
+            const renderFavorites = () => {
+                if (!window.StorageManager) return;
+                const favorites = window.StorageManager.getFavorites();
+                
+                if (favorites.length === 0) {
+                    favoritesItemsContainer.innerHTML = `
+                        <div style="text-align: center; padding: var(--spacing-8); color: var(--color-text-secondary);">
+                            <i data-lucide="star" style="width: 48px; height: 48px; opacity: 0.5; margin-bottom: var(--spacing-4);"></i>
+                            <p>No favorite translations yet.</p>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                    return;
+                }
+                
+                favoritesItemsContainer.innerHTML = favorites.map((item, index) => {
+                    const delay = index * 0.1;
+                    const date = new Date(item.timestamp).toLocaleString();
+                    return `
+                    <div class="history-card" style="animation: authSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); animation-delay: ${delay}s;">
+                        <div class="history-header">
+                            <div class="history-lang-pair">
+                                <span>${item.sourceLang.toUpperCase()}</span>
+                                <i data-lucide="arrow-right" style="width: 14px; height: 14px; color: var(--color-text-secondary);"></i>
+                                <span>${item.targetLang.toUpperCase()}</span>
+                            </div>
+                            <span>${date}</span>
+                        </div>
+                        <div class="history-content">
+                            <div class="history-text">${item.sourceText}</div>
+                            <div class="history-text output">${item.targetText}</div>
+                        </div>
+                        <div class="history-actions" style="margin-top: var(--spacing-2);">
+                            <button class="btn-icon unfavorite-btn" data-id="${item.id}" title="Remove Favorite" style="color: var(--color-primary);"><i data-lucide="star" style="width: 16px; height: 16px;"></i></button>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+                
+                lucide.createIcons();
+                
+                // Bind unfavorite
+                document.querySelectorAll('.unfavorite-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        // construct dummy item to toggle
+                        window.StorageManager.toggleFavorite({id});
+                        renderFavorites();
+                        if (window.showToast) window.showToast('Favorite Removed', 'success');
+                    });
+                });
+            };
+            
+            renderFavorites();
+        });
+    </script>
+</body>
+</html>
+

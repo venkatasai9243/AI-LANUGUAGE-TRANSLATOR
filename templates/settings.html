@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Language Translator AI</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown.css') }}">
+    <style>
+        .settings-select {
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            font-size: 0.875rem;
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body class="page-fade-in">
+    <div class="app-container">
+        
+        <!-- Sidebar (Desktop) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-logo">
+                    <i data-lucide="languages"></i>
+                    Language AI
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="{{ url_for('history') }}" class="nav-item">
+                    <i data-lucide="history"></i> History
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="star"></i> Favorites
+                </a>
+                
+                <a href="{{ url_for('settings') }}" class="nav-item active">
+                    <i data-lucide="settings"></i> Settings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i> Help
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="{{ url_for('profile') }}" class="user-profile-small">
+                    <div class="user-avatar">G</div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--color-text-secondary);"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="page-title">Settings</div>
+                <div class="navbar-actions">
+                    <button class="btn-icon" aria-label="Toggle theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <a href="{{ url_for('profile') }}" class="user-avatar" style="width: 36px; height: 36px; font-size: 1rem; cursor: pointer;">G</a>
+                </div>
+            </header>
+            
+            <div class="page-content">
+                <div class="bg-blob bg-blob-1" style="left: auto; right: -100px;"></div>
+                
+                <div class="settings-container page-slide-up">
+                    <div class="settings-section">
+                        <h2 class="settings-title">App Preferences</h2>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Theme</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Select your preferred color scheme.</p>
+                            </div>
+                            <div style="width: 200px;">
+                                <select class="settings-select" id="setting-theme">
+                                    <option value="System Default">System Default</option>
+                                    <option value="Light" data-icon="☀️">Light</option>
+                                    <option value="Dark" data-icon="🌙">Dark</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Default Source Language</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">The language you translate from most often.</p>
+                            </div>
+                            <div style="width: 200px;">
+                                <select class="settings-select" id="setting-source-lang" data-searchable="true">
+                                    <option value="en" data-icon="🌍">English</option>
+                                    <option value="es" data-icon="🇪🇸">Spanish</option>
+                                    <option value="fr" data-icon="🇫🇷">French</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2 class="settings-title">Voice & Audio</h2>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Voice Speed</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Adjust how fast the Text-to-Speech speaks.</p>
+                            </div>
+                            <div style="width: 200px;">
+                                <select class="settings-select" id="setting-voice-speed">
+                                    <option value="Slow" data-icon="🐢">Slow</option>
+                                    <option value="Normal" data-icon="🗣️">Normal</option>
+                                    <option value="Fast" data-icon="🐰">Fast</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Autoplay Audio</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Automatically play pronunciation after translation.</p>
+                            </div>
+                            <div id="setting-autoplay" style="width: 44px; height: 24px; background-color: var(--color-hover); border-radius: 12px; position: relative; border: 1px solid var(--color-border); cursor: pointer; transition: background-color 0.3s;">
+                                <div id="setting-autoplay-thumb" style="width: 20px; height: 20px; background-color: #fff; border-radius: 50%; position: absolute; left: 1px; top: 1px; box-shadow: var(--shadow-sm); transition: transform 0.3s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2 class="settings-title">App Behavior</h2>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Animations</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Enable smooth page and UI transitions.</p>
+                            </div>
+                            <div id="setting-animations" style="width: 44px; height: 24px; background-color: var(--color-hover); border-radius: 12px; position: relative; border: 1px solid var(--color-border); cursor: pointer; transition: background-color 0.3s;">
+                                <div id="setting-animations-thumb" style="width: 20px; height: 20px; background-color: #fff; border-radius: 50%; position: absolute; left: 1px; top: 1px; box-shadow: var(--shadow-sm); transition: transform 0.3s;"></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Notifications</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Show toast notifications for events.</p>
+                            </div>
+                            <div id="setting-notifications" style="width: 44px; height: 24px; background-color: var(--color-hover); border-radius: 12px; position: relative; border: 1px solid var(--color-border); cursor: pointer; transition: background-color 0.3s;">
+                                <div id="setting-notifications-thumb" style="width: 20px; height: 20px; background-color: #fff; border-radius: 50%; position: absolute; left: 1px; top: 1px; box-shadow: var(--shadow-sm); transition: transform 0.3s;"></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Auto Copy</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Automatically copy translation to clipboard.</p>
+                            </div>
+                            <div id="setting-autocopy" style="width: 44px; height: 24px; background-color: var(--color-hover); border-radius: 12px; position: relative; border: 1px solid var(--color-border); cursor: pointer; transition: background-color 0.3s;">
+                                <div id="setting-autocopy-thumb" style="width: 20px; height: 20px; background-color: #fff; border-radius: 50%; position: absolute; left: 1px; top: 1px; box-shadow: var(--shadow-sm); transition: transform 0.3s;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="settings-title">Data & Privacy</h2>
+                        
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Clear History</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Delete all your translation history from our servers.</p>
+                            </div>
+                            <button class="btn btn-secondary" id="btn-clear-history" style="color: var(--color-error);">Clear Data</button>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <h4 style="font-weight: 500; margin-bottom: 4px;">Reset Preferences</h4>
+                                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Restore default settings.</p>
+                            </div>
+                            <button class="btn btn-ghost" id="btn-reset-prefs" style="color: var(--color-error);">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="{{ url_for('dashboard') }}" class="mobile-nav-item">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="{{ url_for('history') }}" class="mobile-nav-item">
+                <i data-lucide="history"></i> History
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i data-lucide="star"></i> Favorites
+            </a>
+            <a href="{{ url_for('settings') }}" class="mobile-nav-item active">
+                <i data-lucide="settings"></i> Settings
+            </a>
+        </nav>
+
+    </div>
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.StorageManager) {
+                let settings = window.StorageManager.getSettings();
+                
+                const themeEl = document.getElementById('setting-theme');
+                const sourceLangEl = document.getElementById('setting-source-lang');
+                const voiceSpeedEl = document.getElementById('setting-voice-speed');
+                
+                const toggleState = {
+                    autoPlay: settings.autoPlay || false,
+                    animations: settings.animations !== false,
+                    notifications: settings.notifications !== false,
+                    autoCopy: settings.autoCopy || false
+                };
+
+                const setupToggle = (id, key) => {
+                    const el = document.getElementById(id);
+                    const thumb = document.getElementById(`${id}-thumb`);
+                    if (!el) return;
+                    
+                    const updateUI = () => {
+                        if (toggleState[key]) {
+                            el.style.backgroundColor = 'var(--color-primary)';
+                            thumb.style.transform = 'translateX(20px)';
+                        } else {
+                            el.style.backgroundColor = 'var(--color-hover)';
+                            thumb.style.transform = 'translateX(0)';
+                        }
+                    };
+                    updateUI();
+                    
+                    el.addEventListener('click', () => {
+                        toggleState[key] = !toggleState[key];
+                        updateUI();
+                        saveSettings();
+                    });
+                };
+                
+                // Initialize UI with saved settings
+                if (themeEl) themeEl.value = settings.theme || 'System Default';
+                if (sourceLangEl) sourceLangEl.value = settings.sourceLang || 'en';
+                if (voiceSpeedEl) voiceSpeedEl.value = settings.voiceSpeed || 'Normal';
+                
+                setupToggle('setting-autoplay', 'autoPlay');
+                setupToggle('setting-animations', 'animations');
+                setupToggle('setting-notifications', 'notifications');
+                setupToggle('setting-autocopy', 'autoCopy');
+                
+                // Save logic
+                const saveSettings = () => {
+                    window.StorageManager.saveSettings({
+                        theme: themeEl.value,
+                        sourceLang: sourceLangEl.value,
+                        voiceSpeed: voiceSpeedEl.value,
+                        autoPlay: toggleState.autoPlay,
+                        animations: toggleState.animations,
+                        notifications: toggleState.notifications,
+                        autoCopy: toggleState.autoCopy
+                    });
+                    if (window.showToast && toggleState.notifications !== false) {
+                        window.showToast('Settings saved', 'success');
+                    }
+                };
+                
+                themeEl.addEventListener('change', saveSettings);
+                sourceLangEl.addEventListener('change', saveSettings);
+                voiceSpeedEl.addEventListener('change', saveSettings);
+                
+                // Clear History and Reset
+                const clearHistoryBtn = document.getElementById('btn-clear-history');
+                if (clearHistoryBtn) {
+                    clearHistoryBtn.addEventListener('click', () => {
+                        window.StorageManager.clearHistory();
+                        if (window.showToast && toggleState.notifications !== false) window.showToast('History cleared', 'success');
+                    });
+                }
+
+                const resetBtn = document.getElementById('btn-reset-prefs');
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', () => {
+                        window.StorageManager.saveSettings({});
+                        location.reload();
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
